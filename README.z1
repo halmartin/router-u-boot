@@ -1,0 +1,26 @@
+# Toolchain
+
+Download the OpenWrt 19.07 toolchain:
+https://downloads.openwrt.org/releases/19.07.0/targets/ar71xx/nand/openwrt-sdk-19.07.0-ar71xx-nand_gcc-7.5.0_musl.Linux-x86_64.tar.xz
+
+Extract:
+```
+tar -Jxvf openwrt-sdk-19.07.0-ar71xx-nand_gcc-7.5.0_musl.Linux-x86_64.tar.xz
+```
+
+Link `toolchain` directory:
+```
+ln -s openwrt-sdk-19.07.0-ar71xx-nand_gcc-7.5.0_musl.Linux-x86_64/staging_dir/toolchain-mips_24kc_gcc-7.5.0_musl/ toolchain
+```
+
+# Building
+
+```
+make meraki_z1
+```
+
+## tftpboot
+
+```
+make meraki_z1 IMG_RAM=1
+```
