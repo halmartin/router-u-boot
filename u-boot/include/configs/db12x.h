@@ -68,6 +68,10 @@
 	#define CONFIG_QCA_GPIO_MASK_IN		GPIO17
 	#define CONFIG_QCA_GPIO_MASK_OUT_INIT_H	GPIO21 | GPIO22
 
+#elif defined(CONFIG_FOR_MERAKI_Z1)
+	#define CONFIG_QCA_GPIO_MASK_IN		GPIO12
+	#define CONFIG_QCA_GPIO_MASK_OUT_INIT_L	GPIO17
+
 #elif defined(CONFIG_FOR_TPLINK_WR1041N_V2)
 
 	#define CONFIG_QCA_GPIO_MASK_LED_ACT_L	GPIO11 | GPIO12 | GPIO13
@@ -122,6 +126,11 @@
       defined(CONFIG_FOR_TPLINK_WDR3600_V1) ||\
       defined(CONFIG_FOR_TPLINK_WDR43X0_V1)
 
+	#define CONFIG_BOOTARGS	"console=ttyS0,115200 root=31:02 "\
+				"rootfstype=squashfs init=/sbin/init "\
+				"mtdparts=ath-nor0:256k(u-boot),64k(u-boot-env),6336k(rootfs),1408k(uImage),64k(mib0),64k(art)"
+
+#elif defined(CONFIG_FOR_MERAKI_Z1)
 	#define CONFIG_BOOTARGS	"console=ttyS0,115200 root=31:02 "\
 				"rootfstype=squashfs init=/sbin/init "\
 				"mtdparts=ath-nor0:256k(u-boot),64k(u-boot-env),6336k(rootfs),1408k(uImage),64k(mib0),64k(art)"
@@ -336,7 +345,8 @@
       defined(CONFIG_FOR_TPLINK_WR1041N_V2) ||\
       defined(CONFIG_FOR_TPLINK_WR841N_V8)  ||\
       defined(CONFIG_FOR_TPLINK_WR842N_V2)  ||\
-      defined(CONFIG_FOR_YUNCORE_CPE870)
+      defined(CONFIG_FOR_YUNCORE_CPE870)    ||\
+      defined(CONFIG_FOR_MERAKI_Z1)
 
 	#define CONFIG_QCA_PLL_IN_FLASH_BLOCK_OFFSET	0x10000
 	#define CONFIG_QCA_PLL_IN_FLASH_BLOCK_SIZE	0x10000

@@ -404,7 +404,9 @@ $(obj)u-boot.lzimg: $(LZMA) $(obj)u-boot.bin $(obj)System.map
 	@echo
 	@rm -rf $(obj)u-boot.bin.lzma
 	@$(call echo_green,Compressing U-Boot image $<...)
+	@echo $(LZMA) -e -f $(obj)u-boot.bin $(obj)u-boot.bin.lzma $(LZMA_OPT)
 	@$(LZMA) e $(obj)u-boot.bin $(obj)u-boot.bin.lzma $(LZMA_OPT)
+	#@$(LZMA) -e -k $(obj)u-boot.bin
 	$(call echo_green,Preparing LZMA compressed U-Boot image $@...)
 	$(MKIMAGE) -A $(ARCH) -T firmware -C lzma \
 	           -a 0x$(shell grep "T _start" $(obj)System.map | \
@@ -434,6 +436,8 @@ endif # include/config.mk
 $(LZMA):
 	@$(call echo_green,Building lzma host utility...)
 	@7z x $(LZMA_SDK) -o$(LZMA_DIR) -y
+# patch the stupid file to remove dangling-pointer error
+	@sed -i 's/-Wall/-Wall -Wno-dangling-pointer/g' $(LZMA_SRC)/makefile.gcc
 	$(MAKE) -C $(LZMA_SRC) PROG=$(obj)/lzma -f makefile.gcc
 
 # =====================
@@ -638,6 +642,15 @@ joy-it_jt-or750i: qca953x_common
 	@$(call define_add,CFG_ATH_GMAC_NMACS,2)
 	@$(call define_add,CONFIG_PCI,1)
 	@$(MKCONFIG) -a ap143 mips mips ap143 ar7240 ar7240
+
+meraki_z1: ar934x_common lsdk_kernel
+	@$(call config_init,Meraki Z1,meraki_z1,8,16,1,QCA_AR9344_SOC)
+	@$(call define_add,CONFIG_FOR_MERAKI_Z1,1)
+	@$(call define_add,CFG_ATHRS17_PHY,1)
+	@$(call define_add,CFG_AG7240_NMACS,1)
+	@$(call define_add,CONFIG_PCI,1)
+	@$(call define_add,CFG_DUAL_PHY_SUPPORT,1)
+	@$(MKCONFIG) -a db12x mips mips db12x ar7240 ar7240
 
 p2w_cpe505n: qca953x_common
 	@$(call config_init,P&W CPE505N,cpe505n,16,17,1,QCA_QCA9531_SOC)
