@@ -133,7 +133,7 @@
 #elif defined(CONFIG_FOR_MERAKI_Z1)
 	#define CONFIG_BOOTARGS	"console=ttyS0,115200 root=31:02 "\
 				"rootfstype=squashfs init=/sbin/init "\
-				"mtdparts=ath-nor0:256k(u-boot),64k(u-boot-env),6336k(rootfs),1408k(uImage),64k(mib0),64k(art)"
+				"mtdparts=ath-nor0:256k(u-boot),64k(u-boot-env),7808k(kernel),64k(art)"
 
 #elif defined(CONFIG_FOR_YUNCORE_CPE870)
 
