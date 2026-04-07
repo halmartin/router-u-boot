@@ -210,14 +210,12 @@ static char *ih_comp_type(uint8_t comp)
 	switch (comp) {
 	case IH_COMP_LZMA:
 		return "LZMA";
-/*
 	case IH_COMP_NONE:
 		return "none";
 	case IH_COMP_GZIP:
 		return "GZIP";
 	case IH_COMP_BZIP2:
 		return "BZIP2";
-*/
 	default:
 		return "unknown";
 	}
@@ -526,6 +524,24 @@ int do_bootm(cmd_tbl_t *cmdtp, int flag, int argc, char * const argv[])
 			return 1;
 		}
 
+		puts("OK!\n");
+		break;
+	case IH_COMP_GZIP:
+		printf("Uncompressing %s... ", ih_img_type(hdr->ih_type));
+		/* Try to extract GZIP data... */
+		i = tinf_gzip_uncompress((u8 *)data, len,
+			(u8 *)ntohl(hdr->ih_load), CFG_BOOTM_LEN);
+
+		if (i == -1) {
+			puts("ERROR\n");
+			printf_err("gzip error '%d'!\n", i);
+			return 1;
+		}
+		puts("OK!\n");
+		break;
+	case IH_COMP_NONE:
+		printf("Loading %s... ", ih_img_type(hdr->ih_type));
+		memmove ((void *) ntohl(hdr->ih_load), (uchar *)data, len);
 		puts("OK!\n");
 		break;
 	default:

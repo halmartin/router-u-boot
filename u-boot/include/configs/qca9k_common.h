@@ -70,7 +70,7 @@
 #endif
 
 /* Boot related */
-#define CFG_BOOTM_LEN		(16 << 20)
+#define CFG_BOOTM_LEN		(32 << 20)
 
 /* The following #defines are needed to get flash environment right */
 #define CFG_MONITOR_BASE	TEXT_BASE
