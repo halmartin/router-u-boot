@@ -526,19 +526,6 @@ int do_bootm(cmd_tbl_t *cmdtp, int flag, int argc, char * const argv[])
 
 		puts("OK!\n");
 		break;
-	case IH_COMP_GZIP:
-		printf("Uncompressing %s... ", ih_img_type(hdr->ih_type));
-		/* Try to extract GZIP data... */
-		i = tinf_gzip_uncompress((u8 *)data, len,
-			(u8 *)ntohl(hdr->ih_load), CFG_BOOTM_LEN);
-
-		if (i == -1) {
-			puts("ERROR\n");
-			printf_err("gzip error '%d'!\n", i);
-			return 1;
-		}
-		puts("OK!\n");
-		break;
 	case IH_COMP_NONE:
 		printf("Loading %s... ", ih_img_type(hdr->ih_type));
 		memmove ((void *) ntohl(hdr->ih_load), (uchar *)data, len);
