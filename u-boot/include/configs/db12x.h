@@ -126,14 +126,15 @@
       defined(CONFIG_FOR_TPLINK_WDR3600_V1) ||\
       defined(CONFIG_FOR_TPLINK_WDR43X0_V1)
 
-	#define CONFIG_BOOTARGS	"console=ttyS0,115200 root=31:02 "\
-				"rootfstype=squashfs init=/sbin/init "\
+	#define CONFIG_BOOTARGS	"console=ttyS0,115200"\
+				"init=/sbin/init "\
 				"mtdparts=ath-nor0:256k(u-boot),64k(u-boot-env),6336k(rootfs),1408k(uImage),64k(mib0),64k(art)"
 
 #elif defined(CONFIG_FOR_MERAKI_Z1)
-	#define CONFIG_BOOTARGS	"console=ttyS0,115200 root=31:02 "\
-				"rootfstype=squashfs init=/sbin/init "\
-				"mtdparts=ath-nor0:256k(u-boot),64k(u-boot-env),7808k(kernel),64k(art)"
+
+	#define CONFIG_BOOTARGS	"console=ttyS0,115200 "\
+				"mtdparts=ath-nor0:256k(u-boot),64k(u-boot-env),64k(art),7808k(kernel) "\
+				"ubi.mtd=ubi"
 
 #elif defined(CONFIG_FOR_YUNCORE_CPE870)
 
@@ -166,6 +167,10 @@
 #elif defined(CONFIG_FOR_GLINET_GL_AR300)
 
 	#define CFG_LOAD_ADDR		0x9F050000
+
+#elif defined(CONFIG_FOR_MERAKI_Z1)
+
+	#define CFG_LOAD_ADDR		0x9F060000
 
 #elif defined(CONFIG_FOR_YUNCORE_CPE870)
 
@@ -309,6 +314,10 @@
 
 	#define WEBFAILSAFE_UPLOAD_LIMITED_AREA_IN_BYTES	(384 * 1024)
 
+#elif defined(CONFIG_FOR_MERAKI_Z1)
+
+	#define WEBFAILSAFE_UPLOAD_LIMITED_AREA_IN_BYTES	(256 * 1024)
+
 #elif defined(CONFIG_FOR_YUNCORE_CPE870)
 
 	#define WEBFAILSAFE_UPLOAD_LIMITED_AREA_IN_BYTES	(256 * 1024)
@@ -324,7 +333,11 @@
  * PLL/Clocks configuration
  * ========================
  */
-#define CONFIG_QCA_PLL	QCA_PLL_PRESET_550_400_200
+/* Original
+* #define CONFIG_QCA_PLL	QCA_PLL_PRESET_550_400_200
+*/
+/* OC */
+#define CONFIG_QCA_PLL  QCA_PLL_PRESET_650_400_200
 
 #if defined(CONFIG_FOR_ALFA_NETWORK_N5Q)
 
