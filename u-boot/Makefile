@@ -643,13 +643,15 @@ joy-it_jt-or750i: qca953x_common
 	@$(call define_add,CONFIG_PCI,1)
 	@$(MKCONFIG) -a ap143 mips mips ap143 ar7240 ar7240
 
-meraki_z1: ar934x_common lsdk_kernel
-	@$(call config_init,Meraki Z1,meraki_z1,8,16,1,QCA_AR9344_SOC)
+meraki_z1: ar934x_common
+	@$(call config_init,Meraki Z1,meraki_z1,8,12,1,QCA_AR9344_SOC)
 	@$(call define_add,CONFIG_FOR_MERAKI_Z1,1)
 	@$(call define_add,CFG_ATHRS17_PHY,1)
 	@$(call define_add,CFG_AG7240_NMACS,1)
 	@$(call define_add,CONFIG_PCI,1)
-	@$(call define_add,CFG_DUAL_PHY_SUPPORT,1)
+	# @$(call define_add,CFG_DUAL_PHY_SUPPORT,1)
+	@$(call define_add,WEBFAILSAFE_DISABLE_ART_UPGRADE,1)
+	@$(call define_add,WEBFAILSAFE_DISABLE_UBOOT_UPGRADE,1)
 	@$(MKCONFIG) -a db12x mips mips db12x ar7240 ar7240
 
 p2w_cpe505n: qca953x_common

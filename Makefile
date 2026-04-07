@@ -224,7 +224,6 @@ COMMON_AR933X_TARGETS = \
 	hak5_lan-turtle \
 	hak5_packet-squirrel \
 	hak5_wifi-pineapple-nano \
-	meraki_z1 \
 	tp-link_tl-mr10u_v1 \
 	tp-link_tl-mr13u_v1 \
 	tp-link_tl-mr3020_v1 \
@@ -242,7 +241,6 @@ $(COMMON_AR933X_TARGETS):
 COMMON_ETHS27_TARGETS = \
 	gainstrong_oolite_v5.2 \
 	gainstrong_oolite_v5.2_dev \
-	meraki_z1 \
 	tp-link_tl-mr22u_v1 \
 	tp-link_tl-mr3420_v2 \
 	tp-link_tl-mr3420_v3 \
@@ -329,10 +327,10 @@ tp-link_eap245_v1:
 	@$(call build,123,1,ETH_CONFIG=_ar8033)
 
 meraki_z1:
-#	@$(call build,123,1,ETH_CONFIG=_s17,DEVICE_VENDOR=meraki)
+#	@$(call build,128,1,ETH_CONFIG=_s17,DEVICE_VENDOR=meraki)
 #	@$(call build,123,1,ETH_CONFIG=_s17)
 # don't compress U-Boot
-	@$(call build,256,0,ETH_CONFIG=_s17)
+	@$(call build,128,1,ETH_CONFIG=_s17)
 
 lzma_host:
 	$(SUB_MAKE_CMD) -C $(SOURCE_DIR) $(BUILD_DIR)/lzma

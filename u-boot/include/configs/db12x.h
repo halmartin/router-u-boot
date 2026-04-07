@@ -71,6 +71,7 @@
 #elif defined(CONFIG_FOR_MERAKI_Z1)
 	#define CONFIG_QCA_GPIO_MASK_IN		GPIO12
 	#define CONFIG_QCA_GPIO_MASK_OUT_INIT_L	GPIO17
+	#define CONFIG_WEBIPADDR 10.123.123.1
 
 #elif defined(CONFIG_FOR_TPLINK_WR1041N_V2)
 
@@ -133,7 +134,7 @@
 #elif defined(CONFIG_FOR_MERAKI_Z1)
 
 	#define CONFIG_BOOTARGS	"console=ttyS0,115200 "\
-				"mtdparts=ath-nor0:256k(u-boot),64k(u-boot-env),64k(art),7808k(kernel) "\
+				"mtdparts=ath-nor0:256k(u-boot),64k(u-boot-env),128k(art),7680k(kernel) "\
 				"ubi.mtd=ubi"
 
 #elif defined(CONFIG_FOR_YUNCORE_CPE870)
@@ -170,7 +171,7 @@
 
 #elif defined(CONFIG_FOR_MERAKI_Z1)
 
-	#define CFG_LOAD_ADDR		0x9F060000
+	#define CFG_LOAD_ADDR		0x9F070000
 
 #elif defined(CONFIG_FOR_YUNCORE_CPE870)
 
@@ -316,7 +317,8 @@
 
 #elif defined(CONFIG_FOR_MERAKI_Z1)
 
-	#define WEBFAILSAFE_UPLOAD_LIMITED_AREA_IN_BYTES	(256 * 1024)
+	#define WEBFAILSAFE_UPLOAD_LIMITED_AREA_IN_BYTES	(320 * 1024)
+	#define WEBFAILSAFE_UPLOAD_ART_ADDRESS	(CFG_FLASH_BASE + 0x50000)
 
 #elif defined(CONFIG_FOR_YUNCORE_CPE870)
 
@@ -333,11 +335,10 @@
  * PLL/Clocks configuration
  * ========================
  */
-/* Original
-* #define CONFIG_QCA_PLL	QCA_PLL_PRESET_550_400_200
-*/
-/* OC */
-#define CONFIG_QCA_PLL  QCA_PLL_PRESET_650_400_200
+/* Original */
+#define CONFIG_QCA_PLL	QCA_PLL_PRESET_550_400_200
+/* OC - LAN does not work */
+/* #define CONFIG_QCA_PLL  QCA_PLL_PRESET_650_400_200 */
 
 #if defined(CONFIG_FOR_ALFA_NETWORK_N5Q)
 
