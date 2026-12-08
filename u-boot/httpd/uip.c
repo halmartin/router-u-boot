@@ -70,9 +70,9 @@ header fields and finally send the packet back to the peer.
 /*-----------------------------------------------------------------------------------*/
 /* Variable definitions. */
 
-#define UIP_WEBIPADDR0     10
-#define UIP_WEBIPADDR1     123
-#define UIP_WEBIPADDR2     123
+#define UIP_WEBIPADDR0     192
+#define UIP_WEBIPADDR1     168
+#define UIP_WEBIPADDR2     1
 #define UIP_WEBIPADDR3     1
 
 /* The IP address of this host and the special recovery web IP address */
