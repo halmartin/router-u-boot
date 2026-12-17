@@ -341,7 +341,13 @@
  * PLL/Clocks configuration
  * ========================
  */
+/* Stock */
 #define CONFIG_QCA_PLL	QCA_PLL_PRESET_550_400_200
+/* OC - potentially unstable */
+/* #define CONFIG_QCA_PLL  QCA_PLL_PRESET_600_400_200 */
+/* OC - very likely unstable */
+/* #define CONFIG_QCA_PLL  QCA_PLL_PRESET_650_400_200 */
+
 
 #if defined(CONFIG_FOR_ALFA_NETWORK_N5Q)
 
